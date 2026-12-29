@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f7f4ee;
+  --bg-elevated: #efebe2;
+  --surface: #fcfbf8;
+  --ink: #181614;
+  --ink-secondary: #47423c;
+  --muted: #696259;
+  --line: #dfd9ce;
+  --line-strong: #c7bfaf;
+  --accent: #c84b31;
+  --accent-hover: #b03e26;
+  --accent-text: #b43e25;
+  --accent-soft: rgba(200, 75, 49, 0.1);
+  --accent-ink: #fcfbf8;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #141311;
+  --bg-elevated: #1c1a17;
+  --surface: #1e1c19;
+  --ink: #f2eee7;
+  --ink-secondary: #cdc5b9;
+  --muted: #9b9387;
+  --line: #2d2a26;
+  --line-strong: #423e38;
+  --accent: #e06246;
+  --accent-hover: #eb7358;
+  --accent-text: #ec775c;
+  --accent-soft: rgba(224, 98, 70, 0.14);
+  --accent-ink: #141311;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--bg);
+  --color-canvas-elevated: var(--bg-elevated);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--ink);
+    transition: background-color 260ms ease, color 260ms ease;
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      color-mix(in srgb, var(--line) 55%, transparent) 1px,
+      transparent 0
+    );
+    background-size: 28px 28px;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

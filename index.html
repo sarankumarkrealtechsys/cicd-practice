@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sarankumar K — Full-Stack Software Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Sarankumar K, Junior Software Developer building full-stack web applications with React, TypeScript, Node.js, Prisma, PostgreSQL, and MySQL."
+    />
+    <meta property="og:title" content="Sarankumar K — Full-Stack Software Developer" />
+    <meta
+      property="og:description"
+      content="Full-stack software built from schema to screen. React, TypeScript, Node.js, Prisma, and Java/DSA."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('sk-portfolio-theme');
+          var theme = saved === 'dark' ? 'dark' : 'light';
+          document.documentElement.classList.toggle('dark', theme === 'dark');
+          document.documentElement.dataset.theme = theme;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
