@@ -17,7 +17,7 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
     null,
   );
-  const test = ;
+
   const [activeSkill, setActiveSkill] = useState<string | null>(null);
   const [resumeNotice, setResumeNotice] = useState<string | null>(null);
 
