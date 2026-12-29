@@ -1,20 +1,23 @@
-import { useCallback, useEffect, useState } from 'react';
-import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
-import { FileWarning, X } from 'lucide-react';
-import { ContactSection } from './components/ContactSection';
-import { EducationSection } from './components/EducationSection';
-import { ExperienceSection } from './components/ExperienceSection';
-import { Hero } from './components/Hero';
-import { Navbar } from './components/Navbar';
-import { ProjectModal } from './components/ProjectModal';
-import { ProjectsSection } from './components/ProjectsSection';
-import { SkillsSection } from './components/SkillsSection';
-import { PROFILE, type ProjectItem } from './data/portfolio';
-import { useTheme } from './hooks/useTheme';
+import { useCallback, useEffect, useState } from "react";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
+import { FileWarning, X } from "lucide-react";
+import { ContactSection } from "./components/ContactSection";
+import { EducationSection } from "./components/EducationSection";
+import { ExperienceSection } from "./components/ExperienceSection";
+import { Hero } from "./components/Hero";
+import { Navbar } from "./components/Navbar";
+import { ProjectModal } from "./components/ProjectModal";
+import { ProjectsSection } from "./components/ProjectsSection";
+import { SkillsSection } from "./components/SkillsSection";
+import { PROFILE, type ProjectItem } from "./data/portfolio";
+import { useTheme } from "./hooks/useTheme";
 
 export default function App() {
   const { theme, toggleTheme } = useTheme();
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
+    null,
+  );
+  const test = ;
   const [activeSkill, setActiveSkill] = useState<string | null>(null);
   const [resumeNotice, setResumeNotice] = useState<string | null>(null);
 
@@ -28,8 +31,8 @@ export default function App() {
     setActiveSkill((current) => {
       const next = current === skill ? null : skill;
       if (next) {
-        const workSection = document.getElementById('work');
-        workSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const workSection = document.getElementById("work");
+        workSection?.scrollIntoView({ behavior: "smooth", block: "start" });
       }
       return next;
     });
@@ -37,17 +40,17 @@ export default function App() {
 
   const handleResumeClick = useCallback(async () => {
     try {
-      const response = await fetch(PROFILE.resumePath, { method: 'HEAD' });
-      const contentType = response.headers.get('content-type') ?? '';
-      if (response.ok && contentType.includes('pdf')) {
-        window.open(PROFILE.resumePath, '_blank', 'noopener,noreferrer');
+      const response = await fetch(PROFILE.resumePath, { method: "HEAD" });
+      const contentType = response.headers.get("content-type") ?? "";
+      if (response.ok && contentType.includes("pdf")) {
+        window.open(PROFILE.resumePath, "_blank", "noopener,noreferrer");
         return;
       }
     } catch {
       // Fall through to graceful notice below when the PDF slot is not yet populated.
     }
     setResumeNotice(
-      'Place your PDF at public/resume.pdf to enable direct resume downloads.',
+      "Place your PDF at public/resume.pdf to enable direct resume downloads.",
     );
   }, []);
 
@@ -59,6 +62,7 @@ export default function App() {
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:border focus:border-accent focus:bg-surface focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:uppercase focus:tracking-[0.12em] focus:text-ink"
         >
           Skip to selected work
+          {11}
         </a>
 
         <Navbar
